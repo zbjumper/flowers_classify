@@ -15,12 +15,12 @@ from torchvision.datasets import ImageFolder
 # 定义一些超参数
 batch_size = 100  #批大小
 learning_rate = 0.001
-num_epoches = 15000
+num_epochs = 15000
 
 #数据预处理
 data_transform = transforms.Compose([
     #transforms.Scale((224,224), 2),                           #对图像大小统一
-    transforms.Resize([224, 224], 2),
+    transforms.Resize([224, 224], transforms.InterpolationMode.BILINEAR),
     transforms.RandomHorizontalFlip(),                        #图像翻转
     transforms.ToTensor(),
     transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[    #图像归一化
@@ -59,7 +59,7 @@ device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 net.to(device)
 
 #开始训练
-for epoch in range(num_epoches):
+for epoch in range(num_epochs):
  
     running_loss = 0.
     #batch_size = 100
